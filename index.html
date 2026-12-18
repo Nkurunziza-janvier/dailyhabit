@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description" content="A calm daily discipline dashboard for health, prayer, learning, relationships, and building Ebusite." />
+  <title>Daily Discipline Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Daily Discipline Tracker home">
+        <span class="brand-mark" aria-hidden="true"><span>✓</span></span>
+        <span class="brand-copy"><strong>Daily Discipline</strong><small>Personal operating system</small></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="streak-pill" aria-label="Current streak">
+          <span class="streak-icon">✦</span>
+          <span><small>Current streak</small><strong id="streakValue">0 days</strong></span>
+        </div>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-grid" aria-labelledby="pageTitle">
+        <div class="intro-copy">
+          <p class="eyebrow">A steady day, built on purpose</p>
+          <h1 id="pageTitle">Make today<br /><em>count.</em></h1>
+          <p class="intro-text">Take care of your spirit, body, mind, and environment. Then put your best attention toward building Ebusite.</p>
+          <div class="date-line"><span class="date-dot"></span><span id="currentDate">Loading date…</span><span class="date-separator">·</span><span id="liveClock">00:00:00</span></div>
+        </div>
+        <aside class="quote-card" aria-label="Quote of the day">
+          <span class="quote-mark">“</span>
+          <blockquote id="dailyQuote">Small progress every day becomes something great.</blockquote>
+          <cite>— A note for today</cite>
+        </aside>
+      </section>
+
+      <section class="progress-card" aria-labelledby="progressTitle">
+        <div class="progress-heading">
+          <div><p class="eyebrow">Your daily briefing</p><h2 id="progressTitle">Today's progress</h2></div>
+          <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+        <div class="progress-summary"><strong id="progressRatio">0 / 18 completed</strong><span id="progressStatus">A clear day starts with one clear action.</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Today's routine progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+        <div class="progress-footer"><span><b id="completedCount">0</b> completed</span><span><b id="remainingCount">18</b> remaining</span><button class="text-button" id="resetButton" type="button">Reset today</button></div>
+      </section>
+
+      <section class="mission-card" aria-labelledby="missionTitle">
+        <div class="mission-icon" aria-hidden="true">↗</div>
+        <div class="mission-content"><p class="eyebrow">Main mission · Ebusite</p><h2 id="missionTitle">Today's #1 Ebusite mission</h2><label class="sr-only" for="missionInput">Today's #1 Ebusite mission</label><input id="missionInput" type="text" maxlength="140" placeholder="What is the one meaningful thing to move forward today?" autocomplete="off" /><p class="save-hint" id="missionHint">Saved automatically</p></div>
+      </section>
+
+      <section class="routine-section" aria-labelledby="routineTitle">
+        <div class="section-heading"><div><p class="eyebrow">The shape of your day</p><h2 id="routineTitle">Today's routine</h2></div><span class="routine-count" id="routineCount">19 commitments</span></div>
+        <div id="routineList" class="routine-list"></div>
+      </section>
+
+      <section id="sabbathScreen" class="sabbath-screen" hidden aria-labelledby="sabbathTitle">
+        <div class="sabbath-symbol" aria-hidden="true">✦</div><p class="eyebrow">A different kind of progress</p><h2 id="sabbathTitle">Sabbath — Rest &amp; Renewal</h2><p>Today is for rest, prayer, reflection, family, recovery and renewal.</p><strong>No Ebusite development today.</strong><span>Rest is part of the journey.</span>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Quiet consistency compounds.</span><span id="footerDay">Daily Discipline Tracker</span></footer>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" id="settingsForm"><div class="dialog-header"><div><p class="eyebrow">Personalize your rhythm</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">×</button></div><label for="sabbathSelect">Sabbath / rest day<select id="sabbathSelect"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label><p class="settings-note">On this day, the active routine is replaced by a peaceful rest screen. You can change this any time.</p><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveSettings" value="default">Save settings</button></div></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
